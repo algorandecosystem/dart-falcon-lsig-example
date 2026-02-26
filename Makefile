@@ -1,4 +1,4 @@
-BIN := falcondrat
+BIN := falcondart
 
 .PHONY: generate send generate-falcon send-falcon run build test analyze fmt clean
 

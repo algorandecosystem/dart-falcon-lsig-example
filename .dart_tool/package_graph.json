@@ -1,10 +1,10 @@
 {
   "roots": [
-    "falcondrat"
+    "falcondart"
   ],
   "packages": [
     {
-      "name": "falcondrat",
+      "name": "falcondart",
       "version": "1.0.0",
       "dependencies": [
         "algorand_dart",
