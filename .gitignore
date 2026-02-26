@@ -1,0 +1,6 @@
+falcondart
+.env*
+bin
+*~
+lib/native
+
