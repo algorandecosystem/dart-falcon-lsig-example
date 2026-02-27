@@ -7,7 +7,9 @@ environment:
 
 dependencies:
   args: ^2.5.0
-  algorand_dart: 2.0.0-dev.14
+  algorand_dart:
+    git:
+      url: https://github.com/algorandecosystem/algorand-dart.git
   dotenv: ^4.2.0
   ffi: ^2.1.0
   crypto: ^3.0.7

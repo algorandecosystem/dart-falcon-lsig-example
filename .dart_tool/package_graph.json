@@ -76,7 +76,7 @@
     },
     {
       "name": "algorand_dart",
-      "version": "2.0.0-dev.14",
+      "version": "2.0.0-dev.15",
       "dependencies": [
         "algorand_json",
         "algorand_msgpack",
@@ -351,32 +351,11 @@
       "dependencies": []
     },
     {
-      "name": "algorand_json",
-      "version": "0.0.2",
-      "dependencies": [
-        "dio",
-        "jsontool"
-      ]
-    },
-    {
-      "name": "algorand_msgpack",
-      "version": "1.0.1",
-      "dependencies": []
-    },
-    {
       "name": "retrofit",
       "version": "3.3.1",
       "dependencies": [
         "dio",
         "meta"
-      ]
-    },
-    {
-      "name": "dio",
-      "version": "4.0.6",
-      "dependencies": [
-        "http_parser",
-        "path"
       ]
     },
     {
@@ -395,21 +374,12 @@
       ]
     },
     {
-      "name": "buffer",
-      "version": "1.2.3",
-      "dependencies": []
-    },
-    {
-      "name": "convert",
-      "version": "3.1.2",
+      "name": "dio",
+      "version": "4.0.6",
       "dependencies": [
-        "typed_data"
+        "http_parser",
+        "path"
       ]
-    },
-    {
-      "name": "base32",
-      "version": "2.2.0",
-      "dependencies": []
     },
     {
       "name": "cryptography",
@@ -420,6 +390,36 @@
         "ffi",
         "meta",
         "typed_data"
+      ]
+    },
+    {
+      "name": "convert",
+      "version": "3.1.2",
+      "dependencies": [
+        "typed_data"
+      ]
+    },
+    {
+      "name": "buffer",
+      "version": "1.2.3",
+      "dependencies": []
+    },
+    {
+      "name": "base32",
+      "version": "2.2.0",
+      "dependencies": []
+    },
+    {
+      "name": "algorand_msgpack",
+      "version": "1.0.1",
+      "dependencies": []
+    },
+    {
+      "name": "algorand_json",
+      "version": "0.0.2",
+      "dependencies": [
+        "dio",
+        "jsontool"
       ]
     },
     {

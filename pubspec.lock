@@ -12,11 +12,12 @@ packages:
   algorand_dart:
     dependency: "direct main"
     description:
-      name: algorand_dart
-      sha256: "6152e42df97381a609a7cfff55539ccbd2b248b50f5cdf44d911f2f384e81285"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.0-dev.14"
+      path: "."
+      ref: HEAD
+      resolved-ref: e5821ce6b95cdff420edc0b63034eb2f09f1dd7d
+      url: "https://github.com/algorandecosystem/algorand-dart.git"
+    source: git
+    version: "2.0.0-dev.15"
   algorand_json:
     dependency: transitive
     description:

@@ -251,12 +251,10 @@ Future<void> sendFalconAlgo() async {
     );
     print('Confirmed! TX ID: $txIdStr');
   } on AlgorandException catch (e) {
-    // algorand_dart's waitForConfirmation tries to parse the v12 LogicSig
-    // from the pending-transaction response and throws "Unsupported version".
-    // The transaction was submitted and confirmed — this is a client-only error.
+    // Prevent errors for alogrand_dart 2.0.0-dev14 
     if (e.message?.contains('Unsupported version') == true) {
       print('Submitted. TX ID: $txIdStr');
-      print('(Waiting skipped — algorand_dart does not support TEAL v12 in responses.)');
+      print('(Waiting skipped — algorand_dart does not support latest TEAL in responses.)');
     } else {
       print('AlgorandException: statusCode=${e.statusCode}, errorCode=${e.errorCode}');
       print('  message: ${e.message}');
