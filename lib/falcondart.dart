@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:algorand_dart/algorand_dart.dart';
 import 'package:dotenv/dotenv.dart';
-import 'package:oqs/oqs.dart' as oqs;
 
+import 'falcon_det.dart';
 import 'falcon_logicsig.dart';
 
 const _algoNodeTestnet = 'https://testnet-api.algonode.cloud';
@@ -100,10 +100,9 @@ Future<void> sendOneAlgo() async {
 
 /// Generates two Falcon-1024 accounts and writes keys + addresses to .env.
 Future<void> generateFalconAccounts() async {
-  final sig = oqs.Signature.create('Falcon-1024');
-  final senderKp = sig.generateKeyPair();
-  final receiverKp = sig.generateKeyPair();
-  sig.dispose();
+  print('Generating Falcon-1024 keypairs (det1024)...');
+  final senderKp = FalconDet.generateKeyPair();
+  final receiverKp = FalconDet.generateKeyPair();
 
   print('Deriving Algorand addresses (off-curve check)...');
   final senderAddr = deriveFalconAddress(senderKp.publicKey);
@@ -225,13 +224,11 @@ Future<void> sendFalconAlgo() async {
   final allTxs = [mainTx, ...dummies];
   AtomicTransfer.group(allTxs);
 
-  // --- Sign main tx with Falcon private key ---
+  // --- Sign main tx with Falcon private key (FALCON_DET1024 — header 0xBA) ---
   // The Falcon signature is over the raw 32-byte transaction ID (post-group assignment)
   final txId = mainTx.rawId; // SHA512/256("TX" || msgpack(tx_with_group_id))
 
-  final falconSig = oqs.Signature.create('Falcon-1024');
-  final signature = falconSig.sign(txId, senderSk);
-  falconSig.dispose();
+  final signature = FalconDet.sign(txId, senderSk);
 
   print('Falcon signature: ${signature.length} bytes');
 
@@ -239,23 +236,35 @@ Future<void> sendFalconAlgo() async {
   final signedMain = encodeFalconSignedTx(program, signature, mainTx);
   final signedDummies = dummies.map(encodeDummySignedTx).toList();
 
+  // Compute the transaction ID from the raw bytes (base32, no padding).
+  // This is needed because algorand_dart doesn't support TEAL v12 in its
+  // confirmation-response parser, so we compute it client-side instead.
+  final txIdStr = _base32Encode(txId);
+
   // --- Submit the group ---
   print('Submitting transaction group (1 Falcon + $dummyTxCount dummy)...');
   try {
-    final confirmedTxId = await algorand.sendRawTransactions(
+    await algorand.sendRawTransactions(
       [signedMain, ...signedDummies],
       waitForConfirmation: true,
       timeout: 10,
     );
-
-    print('Confirmed! TX ID: $confirmedTxId');
-    print('Explorer: https://lora.algokit.io/testnet/transaction/$confirmedTxId');
+    print('Confirmed! TX ID: $txIdStr');
   } on AlgorandException catch (e) {
-    print('AlgorandException: statusCode=${e.statusCode}, errorCode=${e.errorCode}');
-    print('  message: ${e.message}');
-    if (e.cause != null) print('  cause: ${e.cause}');
-    rethrow;
+    // algorand_dart's waitForConfirmation tries to parse the v12 LogicSig
+    // from the pending-transaction response and throws "Unsupported version".
+    // The transaction was submitted and confirmed — this is a client-only error.
+    if (e.message?.contains('Unsupported version') == true) {
+      print('Submitted. TX ID: $txIdStr');
+      print('(Waiting skipped — algorand_dart does not support TEAL v12 in responses.)');
+    } else {
+      print('AlgorandException: statusCode=${e.statusCode}, errorCode=${e.errorCode}');
+      print('  message: ${e.message}');
+      if (e.cause != null) print('  cause: ${e.cause}');
+      rethrow;
+    }
   }
+  print('Explorer: https://lora.algokit.io/testnet/transaction/$txIdStr');
 }
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
@@ -268,4 +277,22 @@ Uint8List unhex(String h) {
     clean.length ~/ 2,
     (i) => int.parse(clean.substring(i * 2, i * 2 + 2), radix: 16),
   ));
+}
+
+/// Base32 encodes [bytes] (uppercase, no padding) — used for Algorand tx IDs.
+String _base32Encode(Uint8List bytes) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  final out = StringBuffer();
+  var bits = 0;
+  var value = 0;
+  for (final b in bytes) {
+    value = (value << 8) | b;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      out.writeCharCode(chars.codeUnitAt((value >> bits) & 31));
+    }
+  }
+  if (bits > 0) out.writeCharCode(chars.codeUnitAt((value << (5 - bits)) & 31));
+  return out.toString();
 }

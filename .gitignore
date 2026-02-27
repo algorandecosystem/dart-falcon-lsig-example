@@ -2,5 +2,5 @@ falcondart
 .env*
 bin
 *~
-lib/native
+lib/native/*.so
 

@@ -206,12 +206,6 @@
       "languageVersion": "2.12"
     },
     {
-      "name": "oqs",
-      "rootUri": "file:///home/urtho/.pub-cache/hosted/pub.dev/oqs-3.1.0",
-      "packageUri": "lib/",
-      "languageVersion": "3.8"
-    },
-    {
       "name": "package_config",
       "rootUri": "file:///home/urtho/.pub-cache/hosted/pub.dev/package_config-2.2.0",
       "packageUri": "lib/",

@@ -11,7 +11,7 @@
         "args",
         "crypto",
         "dotenv",
-        "oqs"
+        "ffi"
       ],
       "devDependencies": [
         "lints",
@@ -62,11 +62,9 @@
       ]
     },
     {
-      "name": "oqs",
-      "version": "3.1.0",
-      "dependencies": [
-        "ffi"
-      ]
+      "name": "ffi",
+      "version": "2.2.0",
+      "dependencies": []
     },
     {
       "name": "dotenv",
@@ -346,11 +344,6 @@
         "watcher",
         "yaml"
       ]
-    },
-    {
-      "name": "ffi",
-      "version": "2.2.0",
-      "dependencies": []
     },
     {
       "name": "meta",
